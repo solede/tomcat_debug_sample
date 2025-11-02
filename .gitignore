@@ -1,0 +1,134 @@
+# Java
+*.class
+*.log
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Eclipse
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+.metadata
+.recommenders
+
+# IntelliJ IDEA
+*.iws
+*.iml
+*.ipr
+.idea/
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# NetBeans
+/nbproject/private/
+/build/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# Tomcat
+tomcat/apache-tomcat-*/logs/
+tomcat/apache-tomcat-*/temp/
+tomcat/apache-tomcat-*/work/
+tomcat/apache-tomcat-*/webapps/docs/
+tomcat/apache-tomcat-*/webapps/examples/
+tomcat/apache-tomcat-*/webapps/host-manager/
+tomcat/apache-tomcat-*/webapps/manager/
+tomcat/apache-tomcat-*/webapps/ROOT/
+# Deployed applications (keep only our app)
+tomcat/apache-tomcat-*/webapps/*.war
+!tomcat/apache-tomcat-*/webapps/tomcat-sample-app.war
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Build tools
+.gradle/
+build/
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Logs
+*.log
+logs/
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage reports
+coverage/
+*.lcov
+
+# Dependency directories
+node_modules/
+
+# Optional npm cache directory
+.npm
+
+# Optional REPL history
+.node_repl_history
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Database
+*.sqlite
+*.db
+
+# JVM crash logs
+hs_err_pid*
+replay_pid*
+
+# Application specific
+# Add any application-specific files or directories that should be ignored

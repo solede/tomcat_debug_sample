@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Debug Tomcat App",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": 8000,
+            "timeout": 30000,
+            "projectName": "tomcat-sample-app",
+            "preLaunchTask": "Build and Deploy to Tomcat"
+        },
+        {
+            "type": "java",
+            "name": "Debug Tomcat App (No Build)",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": 8000,
+            "timeout": 30000
+        }
+    ]
+}

@@ -1,3 +1,9 @@
 {
-    "java.configuration.updateBuildConfiguration": "interactive"
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.project.sourcePaths": [
+        "tomcat-sample-app/src/main/java"
+    ],
+    "java.project.outputPath": "tomcat-sample-app/target/classes",
+    "java.debug.logLevel": "warn",
+    "java.debug.settings.hotCodeReplace": "auto"
 }

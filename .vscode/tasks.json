@@ -1,0 +1,54 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build WAR",
+            "type": "shell",
+            "command": "${workspaceFolder}/apache-maven/apache-maven-3.9.4/bin/mvn.cmd",
+            "args": [
+                "clean",
+                "package",
+                "-f",
+                "${workspaceFolder}/tomcat-sample-app/pom.xml"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Deploy to Tomcat",
+            "type": "shell",
+            "command": "Copy-Item",
+            "args": [
+                "-Path",
+                "${workspaceFolder}/tomcat-sample-app/target/tomcat-sample-app-1.0-SNAPSHOT.war",
+                "-Destination",
+                "${workspaceFolder}/tomcat/apache-tomcat-9.0.78/webapps/tomcat-sample-app.war",
+                "-Force"
+            ],
+            "group": "build",
+            "dependsOn": "Build WAR",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Build and Deploy to Tomcat",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "Build WAR",
+                "Deploy to Tomcat"
+            ],
+            "group": "build"
+        }
+    ]
+}
