@@ -58,7 +58,6 @@ tomcat/apache-tomcat-9.0.78/logs/catalina.*.log
 - 🔍 [デバッグフロー](./debug-flow.md) - F5実行時のフロー図解
 - 🏗️ [デバッグアーキテクチャ](./debug-architecture.md) - JDWP・ソース-バイトコード対応の技術詳細
 - 📂 [クラスファイル配置](./class-file-locations.md) - ビルド成果物の場所と流れ
-- 🎨 [絵文字リスト](./emoji-list.md) - 技術文書用絵文字集
 - 🛠️ [ビルド手順](./howToBuild.md) - 環境構築とビルド詳細手順
 - 💬 [チャットテンプレート](./chat-session-template.md) - 新セッション用質問テンプレート
 
