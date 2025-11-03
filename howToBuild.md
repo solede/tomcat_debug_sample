@@ -91,20 +91,22 @@ Expand-Archive -Path 'D:\git\tomcat_sample\apache-tomcat-9.0.78.zip' -Destinatio
 Copy-Item -Path 'D:\git\tomcat_sample\tomcat-sample-app\target\tomcat-sample-app-1.0-SNAPSHOT.war' -Destination 'D:\git\tomcat_sample\tomcat\apache-tomcat-9.0.78\webapps\' -Force
 ```
 
-3. Tomcat を JPDA（デバッグ）モードで起動（ポート 5005）
+3. Tomcat をデバッグモードで起動（ポート 8000）
 
 ```powershell
+# 方法1: startup-debug.batを使用（推奨）
+& 'D:\git\tomcat_sample\tomcat\apache-tomcat-9.0.78\bin\startup-debug.bat'
+
+# 方法2: 手動でCATALINA_OPTSを設定
 $env:CATALINA_HOME='D:\git\tomcat_sample\tomcat\apache-tomcat-9.0.78'
-$env:CATALINA_BASE=$env:CATALINA_HOME
-$env:JPDA_ADDRESS='5005'
-$env:JPDA_TRANSPORT='dt_socket'
-& "$env:CATALINA_HOME\bin\catalina.bat" jpda start
+$env:CATALINA_OPTS='-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=8000'
+& "$env:CATALINA_HOME\bin\startup.bat"
 ```
 
-4. JPDA ポートが LISTEN になっているか確認
+4. デバッグポートが LISTEN になっているか確認
 
 ```powershell
-netstat -ano | Select-String ":5005"
+netstat -ano | Select-String ":8000"
 ```
 
 5. Tomcat を停止する場合
@@ -116,14 +118,16 @@ netstat -ano | Select-String ":5005"
 ---
 
 ## 5) VS Code からデバッグ接続
-- このリポジトリの `tomcat-sample-app/.vscode/launch.json` に `Attach to Tomcat (Remote)` が追加されています。
-- VS Code の「実行とデバッグ」から `Attach to Tomcat (Remote)` を選び、デバッグ開始すると Tomcat（ポート5005）に接続します。
-- ブレークポイントを `src/main/java/...` に置いてブラウザからアプリへアクセスするとデバッグできます。
+- このリポジトリの `.vscode/launch.json` に `Debug Tomcat App` が設定されています。
+- **F5キー**を押すか、VS Code の「実行とデバッグ」から `Debug Tomcat App` を選択
+- 自動でビルド→デプロイ→デバッガーアタッチ（ポート8000）が実行されます
+- ブレークポイントを `tomcat-sample-app/src/main/java/com/example/AppServlet.java` に設定してブラウザからアクセスするとデバッグできます。
 
 例: アプリ URL
-- http://localhost:8080/tomcat-sample-app-1.0-SNAPSHOT/
+- **通常**: http://localhost:8080/tomcat-sample-app/app
+- **デバッグ用**: http://localhost:8080/tomcat-sample-app/app?debug=1
 
-（必要なら WAR を `ROOT.war` にリネームしてルートでアクセスできるようにしてください）
+※デプロイ先は `tomcat-sample-app.war` として `webapps/` に配置されます
 
 ---
 
@@ -131,7 +135,7 @@ netstat -ano | Select-String ":5005"
 - mvn が見つからない: PATH に mvn を追加するか、上記のフルパスで `mvn.cmd` を実行してください。
 - `java` が見つからない: JDK をインストールし、`java -version` を確認。
 - `CATALINA_HOME` のエラー: Tomcat を起動する前に `CATALINA_HOME` と `CATALINA_BASE` を正しくセットしてください（上記手順を参照）。
-- JPDA ポートの競合: 既に 5005 を別プロセスが使っている場合は別ポートを指定して起動し、`launch.json` の port を同じ値に合わせてください。
+- デバッグポートの競合: 既に 8000 を別プロセスが使っている場合は `startup-debug.bat` でポートを変更し、`launch.json` の port を同じ値に合わせてください。
 - テストで NPE が出る: テスト内で `response.getWriter()` をモックしていないと NPE になります（このリポジトリでは既に修正済み）。
 
 ---

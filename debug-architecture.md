@@ -50,26 +50,26 @@ graph TB
 
 ```java
 // AppServlet.java (ソース)
-13: response.setContentType("text/html");
-14: String debugParam = request.getParameter("debug");
-15: if ("1".equals(debugParam)) {
+14: response.setContentType("text/html");
+16: String debugParam = request.getParameter("debug");
+17: if ("1".equals(debugParam)) {
 ```
 
 ```
 // AppServlet.class (バイトコード + デバッグ情報)
 LineNumberTable:
-  line 13: 0    // バイトコード位置0が13行目に対応
-  line 14: 8    // バイトコード位置8が14行目に対応  
-  line 15: 17   // バイトコード位置17が15行目に対応
+  line 14: 0    // バイトコード位置0が14行目に対応
+  line 16: 8    // バイトコード位置8が16行目に対応  
+  line 17: 17   // バイトコード位置17が17行目に対応
 ```
 
 ## 🎯 デバッグフロー詳細
 
 ### 1️⃣ ブレークポイント設定
 ```
-VS Code: 「13行目にブレークポイント」
+VS Code: 「14行目にブレークポイント」
     ↓ (JDWP通信)
-JVM: 「LineNumberTableで13行目→バイトコード位置0を特定」
+JVM: 「LineNumberTableで14行目→バイトコード位置0を特定」
     ↓
 JVM: 「位置0にブレークポイント設定完了」
 ```
@@ -82,7 +82,7 @@ JVM: 「バイトコード位置0に到達」
     ↓
 JVM: 「ブレークポイントで実行停止」
     ↓ (JDWP通信)
-VS Code: 「13行目で停止表示」
+VS Code: 「14行目で停止表示」
 ```
 
 ### 3️⃣ デバッグ操作
