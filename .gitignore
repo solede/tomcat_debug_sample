@@ -60,9 +60,9 @@ tomcat/apache-tomcat-*/webapps/examples/
 tomcat/apache-tomcat-*/webapps/host-manager/
 tomcat/apache-tomcat-*/webapps/manager/
 tomcat/apache-tomcat-*/webapps/ROOT/
-# Deployed applications (keep only our app)
+# Deployed applications (exclude all WARs and deployed apps)
 tomcat/apache-tomcat-*/webapps/*.war
-!tomcat/apache-tomcat-*/webapps/tomcat-sample-app.war
+tomcat/apache-tomcat-*/webapps/tomcat-sample-app/
 
 # OS
 .DS_Store
