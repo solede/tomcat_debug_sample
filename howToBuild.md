@@ -8,6 +8,74 @@
   - 動作確認: `java -version`
 - Maven（ローカルにインストールするか、下の手順でワークスペースにダウンロードして使います）
 - （オプション）Tomcat 9.x をローカルで動かす場合は Tomcat バイナリ
+- **VS Code** と必要な拡張機能（下記の「必須VS Code拡張機能」セクション参照）
+
+---
+
+## 必須 VS Code 拡張機能
+
+### 🎯 必須拡張機能
+以下の拡張機能をインストールしてください：
+
+```bash
+# Extension Pack for Java（Java開発に必要な拡張機能パック）
+code --install-extension vscjava.vscode-java-pack
+
+# Community Server Connector（Tomcatサーバー管理）
+code --install-extension redhat.vscode-community-server-connector
+
+# Debugger for Java（Javaデバッグ機能）
+code --install-extension vscjava.vscode-java-debug
+
+# Maven for Java（Maven統合）
+code --install-extension vscjava.vscode-maven
+```
+
+### 📦 Extension Pack for Java に含まれる拡張機能
+- **Language Support for Java(TM) by Red Hat** - Java言語サポート
+- **Debugger for Java** - Javaデバッグ機能
+- **Test Runner for Java** - JUnitテスト実行
+- **Maven for Java** - Maven統合
+- **Project Manager for Java** - Javaプロジェクト管理
+- **Visual Studio IntelliCode** - AI支援コード補完
+
+### 🔧 推奨拡張機能（オプション）
+```bash
+# Thunder Client（HTTP APIテスト用）
+code --install-extension rangav.vscode-thunder-client
+
+# XML（pom.xml編集支援）
+code --install-extension redhat.vscode-xml
+
+# YAML（設定ファイル編集支援）  
+code --install-extension redhat.vscode-yaml
+
+# GitLens（Git履歴可視化）
+code --install-extension eamodio.gitlens
+
+# Bracket Pair Colorizer 2（括弧の色分け）
+code --install-extension coenraads.bracket-pair-colorizer-2
+```
+
+### ⚙️ 拡張機能の設定
+VS Code設定（`settings.json`）に以下を追加することを推奨：
+
+```json
+{
+    "java.home": "C:/Program Files/Eclipse Adoptium/jdk-17.0.x-hotspot",
+    "java.configuration.detectJdksAtStart": true,
+    "java.debug.settings.hotCodeReplace": "auto",
+    "java.debug.settings.enableRunDebugCodeLens": true,
+    "maven.executable.path": "${workspaceFolder}/apache-maven/apache-maven-3.9.4/bin/mvn.cmd",
+    "redhat.telemetry.enabled": false
+}
+```
+
+### 🚀 Community Server Connector セットアップ
+1. **サーバー追加**: Ctrl+Shift+P → "Servers: Add Server"
+2. **Tomcatを選択**: "Apache Tomcat" を選択
+3. **パス指定**: `${workspaceFolder}/tomcat/apache-tomcat-9.0.78` を指定
+4. **ポート設定**: HTTP: 8080, Debug: 8000
 
 ---
 
@@ -118,6 +186,15 @@ netstat -ano | Select-String ":8000"
 ---
 
 ## 5) VS Code からデバッグ接続
+
+### 🔧 事前準備（重要）
+1. **Community Server Connector でTomcatをデバッグ起動**
+   - サーバーリストでTomcatを右クリック
+   - "Start in Debug Mode" を選択
+   - JDWP port:8000 で起動を確認
+   - **シンクロナイズ実行** でWARファイルをデプロイ
+
+### 🚀 デバッグ実行
 - このリポジトリの `.vscode/launch.json` に `Debug Tomcat App` が設定されています。
 - **F5キー**を押すか、VS Code の「実行とデバッグ」から `Debug Tomcat App` を選択
 - 自動でビルド→デプロイ→デバッガーアタッチ（ポート8000）が実行されます
@@ -132,17 +209,49 @@ netstat -ano | Select-String ":8000"
 ---
 
 ## 6) よくあるトラブルと対処
-- mvn が見つからない: PATH に mvn を追加するか、上記のフルパスで `mvn.cmd` を実行してください。
-- `java` が見つからない: JDK をインストールし、`java -version` を確認。
-- `CATALINA_HOME` のエラー: Tomcat を起動する前に `CATALINA_HOME` と `CATALINA_BASE` を正しくセットしてください（上記手順を参照）。
-- デバッグポートの競合: 既に 8000 を別プロセスが使っている場合は `startup-debug.bat` でポートを変更し、`launch.json` の port を同じ値に合わせてください。
-- テストで NPE が出る: テスト内で `response.getWriter()` をモックしていないと NPE になります（このリポジトリでは既に修正済み）。
+
+### ⚠️ 環境構築関連
+- **mvn が見つからない**: PATH に mvn を追加するか、上記のフルパスで `mvn.cmd` を実行してください。
+- **`java` が見つからない**: JDK をインストールし、`java -version` を確認。
+- **`CATALINA_HOME` のエラー**: Tomcat を起動する前に `CATALINA_HOME` と `CATALINA_BASE` を正しくセットしてください（上記手順を参照）。
+
+### 🔌 VS Code / 拡張機能関連
+- **Java拡張機能が動作しない**: 
+  - VS Code再起動後、Ctrl+Shift+P → "Java: Reload Projects"
+  - `settings.json` で `java.home` パスを確認
+- **Community Server Connector でサーバーが見つからない**:
+  - Tomcatフォルダのパスを再確認
+  - VS Code再起動後に再設定
+- **デバッグが接続できない**:
+  - Community Server Connector でTomcatがDebugモードで起動済みか確認
+  - `netstat -ano | Select-String ":8000"` でJDWPポートを確認
+
+### 🚀 デバッグ関連  
+- **Connection refused エラー**: Tomcatがデバッグモードで起動していない。Community Server ConnectorでDebug Mode起動を確認。
+- **デバッグポートの競合**: 既に 8000 を別プロセスが使っている場合は `startup-debug.bat` でポートを変更し、`launch.json` の port を同じ値に合わせてください。
+- **ブレークポイントが無視される**: プロジェクトのクリーンビルドを実行（ソースマップ不一致）
+- **テストで NPE が出る**: テスト内で `response.getWriter()` をモックしていないと NPE になります（このリポジトリでは既に修正済み）。
 
 ---
 
 ## 7) 追加メモ / 推奨
-- チームで同じ Maven バージョンを使う場合は Maven Wrapper を導入することをおすすめします。
-- Tomcat の起動・停止を VS Code のタスクに登録するとより便利です。
+
+### 🔧 開発効率化
+- **Maven Wrapper**: チームで同じ Maven バージョンを使う場合は Maven Wrapper を導入することをおすすめします。
+- **VS Code タスク**: Tomcat の起動・停止を VS Code のタスクに登録するとより便利です。
+- **ホットリロード**: `java.debug.settings.hotCodeReplace` を "auto" に設定でコード変更の即座反映
+
+### 📚 参考リンク
+- **VS Code Java開発**: https://code.visualstudio.com/docs/languages/java
+- **Community Server Connector**: https://github.com/redhat-developer/vscode-rsp-ui
+- **Maven設定**: https://code.visualstudio.com/docs/java/java-build
+
+### 🎯 推奨開発フロー
+1. Community Server Connector でTomcatをDebug Mode起動
+2. VS Code でブレークポイント設定
+3. F5キーでデバッグ開始（自動ビルド・デプロイ）
+4. ブラウザでアプリにアクセス
+5. コード修正 → ホットリロードまたは再ビルド
 
 ---
 
