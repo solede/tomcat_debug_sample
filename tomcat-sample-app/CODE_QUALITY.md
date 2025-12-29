@@ -82,8 +82,9 @@ mvn spotbugs:gui
   - import文の順序
 
 ### PMD
-- **検出された問題**: 評価中
-- **主な問題**: （実行後に更新）
+- **検出された問題**: 1件
+- **主な問題**:
+  - `AppServlet:27` - PrintWriter リソースが適切にクローズされていない（Priority 3）
 
 ### SpotBugs
 - **検出された問題**: 1件（Low）
@@ -95,6 +96,8 @@ mvn spotbugs:gui
 ### 優先度: 高
 1. **SpotBugs警告の修正**: 
    - `AppServlet` に `serialVersionUID` を追加
+2. **PMD警告の修正**:
+   - PrintWriter リソースを try-with-resources で適切にクローズ
 
 ### 優先度: 中
 1. **Javadocコメントの追加**: 
